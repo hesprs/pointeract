@@ -1,20 +1,14 @@
-import type { Click, Drag, WheelPanZoom, Swipe } from '@';
-import { PointeractInterface, Pointeract } from '@';
-import type { Coordinates, StdEvents } from '@/types';
-import { ModuleInputCtor, Options } from '@/BaseModule';
 import nextFrame from './setup';
+import { Pointeract, PointeractInterface } from '@';
+import { ModuleInputCtor, Options } from '@/BaseModule';
+import type { Click, Drag, Swipe, WheelPanZoom } from '@';
+import type { Coordinates, StdEvents } from '@/types';
 
 type ModulePreset = [WheelPanZoom, Drag, Click, Swipe];
 
 class Accumulator {
-	pan = {
-		x: 0,
-		y: 0,
-	};
-	drag = {
-		x: 0,
-		y: 0,
-	};
+	pan = { x: 0, y: 0 };
+	drag = { x: 0, y: 0 };
 	scale = 1;
 	clicks = 0;
 	swipes: Array<StdEvents['swipe']> = [];
@@ -40,14 +34,8 @@ class Accumulator {
 	private readonly zoomer = (e: StdEvents['zoom']) => (this.scale *= e.factor);
 	private readonly clicker = () => this.clicks++;
 	clear = () => {
-		this.pan = {
-			x: 0,
-			y: 0,
-		};
-		this.drag = {
-			x: 0,
-			y: 0,
-		};
+		this.pan = { x: 0, y: 0 };
+		this.drag = { x: 0, y: 0 };
 		this.scale = 1;
 		this.clicks = 0;
 		this.swipes = [];
@@ -60,10 +48,7 @@ class PointerManager {
 	press = () => {
 		this.onPressing++;
 		this.idCounter++;
-		return {
-			id: this.idCounter,
-			isPrimary: this.onPressing === 1,
-		};
+		return { id: this.idCounter, isPrimary: this.onPressing === 1 };
 	};
 	release = () => {
 		this.onPressing--;
@@ -92,36 +77,21 @@ export default function setup<T extends ModuleInputCtor>(
 		_keys?: { shift?: boolean; ctrl?: boolean; alt?: boolean },
 		coords?: Coordinates,
 	) => {
-		const keys = {
-			alt: false,
-			ctrl: false,
-			shift: false,
-			..._keys,
-		};
-		const event = Object.assign(
-			new WheelEvent('wheel', {
-				deltaX: diff.x,
-				deltaY: diff.y,
-			}),
-			{
-				altKey: keys.alt,
-				clientX: coords?.x ?? 0,
-				clientY: coords?.y ?? 0,
-				ctrlKey: keys.ctrl,
-				shiftKey: keys.shift,
-			},
-		);
+		const keys = { alt: false, ctrl: false, shift: false, ..._keys };
+		const event = Object.assign(new WheelEvent('wheel', { deltaX: diff.x, deltaY: diff.y }), {
+			altKey: keys.alt,
+			clientX: coords?.x ?? 0,
+			clientY: coords?.y ?? 0,
+			ctrlKey: keys.ctrl,
+			shiftKey: keys.shift,
+		});
 		square.dispatchEvent(event);
 	};
 
 	class Pointer {
 		x = 0;
 		y = 0;
-		readonly data = {
-			id: 0,
-			isPrimary: false,
-			onPress: false,
-		};
+		readonly data = { id: 0, isPrimary: false, onPress: false };
 		down = (coords?: Coordinates) => {
 			if (this.data.onPress) return;
 			this.data.onPress = true;
@@ -169,13 +139,5 @@ export default function setup<T extends ModuleInputCtor>(
 	}
 
 	pointeract.start();
-	return {
-		Pointer,
-		acc,
-		dispose,
-		nextFrame,
-		pointeract,
-		square,
-		wheel,
-	};
+	return { Pointer, acc, dispose, nextFrame, pointeract, square, wheel };
 }

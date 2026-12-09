@@ -122,16 +122,23 @@
 		"unicorn/import-style": "off",
 		"unicorn/no-process-exit": "off",
 		"eslint/one-var": ["warn", "never"],
-		"unicorn/max-nested-calls": ["warn", { "max": 5 }]
+		"unicorn/max-nested-calls": ["warn", { "max": 5 }],
+		"eslint/require-await": "off", // Overlaps with typescript
+		"typescript/ban-types": "off",
+		"eslint/capitalized-comments": ["warn", "always", { "ignoreConsecutiveComments": true }],
+		"unicorn/no-array-reduce": "off",
+		"unicorn/prefer-code-point": "off",
+		"eslint/no-promise-executor-return": "off",
+		"no-unsafe-class-instance-assignment": "off" // https://github.com/oxc-project/oxc/issues/30457
 	},
 	"env": {
 		"builtin": true,
 		"browser": true,
-		"vue": true
+		"vue": true,
+		"node": true
 	},
 	"globals": {
-		"Bun": "readonly",
-		"global": "readonly"
+		"Bun": "readonly"
 	},
 	"overrides": [
 		{
@@ -163,6 +170,7 @@
 	],
 	"ignorePatterns": ["**/node_modules/**", "**/dist/**"],
 	"options": {
-		"typeAware": true
+		"typeAware": true,
+		"typeCheck": true
 	}
 }

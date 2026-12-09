@@ -1,14 +1,11 @@
-import type { Pointer, Pointers } from '@/types';
 import BaseModule from '@/BaseModule';
 import { getLast } from '@/utils';
+import type { Pointer, Pointers } from '@/types';
 
 export default class Click extends BaseModule {
 	#lastClickTime = -Infinity;
 	#clickSteak = 0;
-	declare options: {
-		clickStreakWindow?: number;
-		clickMoveThreshold?: number;
-	};
+	declare options: { clickStreakWindow?: number; clickMoveThreshold?: number };
 
 	onPointerDown = (_e: PointerEvent, pointer: Pointer, pointers: Pointers) => {
 		if (pointers.size === 2) {
@@ -35,10 +32,6 @@ export default class Click extends BaseModule {
 		else this.#clickSteak = 1;
 		this.#lastClickTime = newLast;
 		const coords = this.toTargetCoords({ x: e.clientX, y: e.clientY });
-		this.dispatch('trueClick', {
-			...coords,
-			streak: this.#clickSteak,
-			target: pointer.target,
-		});
+		this.dispatch('trueClick', { ...coords, streak: this.#clickSteak, target: pointer.target });
 	};
 }

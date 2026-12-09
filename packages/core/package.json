@@ -37,12 +37,12 @@
 		"provenance": true
 	},
 	"scripts": {
-		"build": "bun --bun tsdown",
+		"compile": "tsdown",
 		"tests": "bun --preload=./test/setup.ts test",
-		"fix": "oxlint --silent --fix && oxfmt",
+		"fix": "oxlint --silent --fix && bun fmt",
 		"tests:coverage": "bun --preload=./test/setup.ts test --coverage --coverage-reporter=lcov",
-		"check": "tsc && oxlint && oxfmt --check",
-		"dev": "bun --bun vite"
+		"check": "oxlint && bun fmt --check",
+		"dev": "vite"
 	},
 	"dependencies": {
 		"synthkernel": "^0.0.2"

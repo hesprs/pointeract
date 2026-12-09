@@ -3,9 +3,11 @@
 	"ui": "stream",
 	"noUpdateNotifier": true,
 	"concurrency": "100%",
+	"agentGuidance": false,
+	"globalDependencies": ["bunfig.toml", ".oxlintrc.json"],
 	"tasks": {
-		"build": {
-			"dependsOn": ["^build"],
+		"compile": {
+			"dependsOn": ["^compile"],
 			"inputs": ["$TURBO_DEFAULT$", ".env*"],
 			"outputs": ["dist/**"],
 			"cache": true
@@ -16,19 +18,19 @@
 		},
 		"check": {
 			"cache": true,
-			"dependsOn": ["^build"]
+			"dependsOn": ["^compile"]
 		},
 		"dev": {
-			"dependsOn": ["^build"],
+			"dependsOn": ["^compile"],
 			"cache": false,
 			"persistent": true
 		},
 		"tests": {
-			"dependsOn": ["^build"],
+			"dependsOn": ["^compile"],
 			"cache": true
 		},
 		"tests:coverage": {
-			"dependsOn": ["^build"],
+			"dependsOn": ["^compile"],
 			"outputs": ["coverage/**"],
 			"cache": true
 		}

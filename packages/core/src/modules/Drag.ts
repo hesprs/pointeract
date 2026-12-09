@@ -1,6 +1,6 @@
-import type { Pointer, Pointers } from '@/types';
 import BaseModule from '@/BaseModule';
 import { getLast } from '@/utils';
+import type { Pointer, Pointers } from '@/types';
 
 export default class Drag extends BaseModule {
 	onPointerMove = (e: PointerEvent, pointer: Pointer, pointers: Pointers) => {

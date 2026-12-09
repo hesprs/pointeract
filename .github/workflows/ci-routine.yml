@@ -32,4 +32,4 @@ jobs:
         run: bun check
 
       - name: Run test build
-        run: bun run build -F "!docs"
+        run: bun compile -F "!docs"

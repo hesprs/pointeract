@@ -1,5 +1,5 @@
 import { afterAll, beforeEach, spyOn } from 'bun:test';
-import { Window as HappyWindow, DOMRect } from 'happy-dom';
+import { DOMRect, Window as HappyWindow } from 'happy-dom';
 
 const window = new HappyWindow({ url: 'https://localhost:8080' });
 const animationQueue: Array<FrameRequestCallback> = [];
@@ -29,16 +29,7 @@ spyOn(window.HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(
 				y: 0,
 			} as DOMRect;
 
-		return {
-			bottom: 0,
-			height: 0,
-			left: 0,
-			right: 0,
-			top: 0,
-			width: 0,
-			x: 0,
-			y: 0,
-		} as DOMRect;
+		return { bottom: 0, height: 0, left: 0, right: 0, top: 0, width: 0, x: 0, y: 0 } as DOMRect;
 	},
 );
 

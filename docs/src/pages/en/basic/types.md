@@ -12,8 +12,7 @@ Everything modules extend is done declaratively, and the type orchestration of a
 
 This architecture can create highly modular apps and nice DX. Here we provide you comprehensive types to ensure you always can access what you need.
 
-:::tip
-All the types shown below are designed to be flexible, they accept:
+:::tip All the types shown below are designed to be flexible, they accept:
 
 - an array of module constructor types
 - an array of module instance types
@@ -31,8 +30,7 @@ type MyOptions2 = Options<[typeof Drag, typeof PreventDefault]>;
 type MyOptions3 = Options;
 ```
 
-In the example above, `MyOptions1` and `MyOptions2` are equivalent, `MyOptions3` is the base options.
-:::
+In the example above, `MyOptions1` and `MyOptions2` are equivalent, `MyOptions3` is the base options. :::
 
 ## Options
 

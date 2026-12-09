@@ -1,6 +1,6 @@
+import setup from './test-utils';
 import { Click } from '@';
 import { expect, test } from 'bun:test';
-import setup from './test-utils';
 
 test('trigger a trueClick', () => {
 	const { acc, dispose, Pointer } = setup([Click]);

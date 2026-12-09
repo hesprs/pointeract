@@ -1,4 +1,1 @@
-{
-	"extends": "../tsconfig.json",
-	"include": ["./**/*.ts", "./**/*.vue"]
-}
+{ "extends": "../tsconfig.json", "include": ["./**/*.ts", "./**/*.vue"] }

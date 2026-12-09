@@ -1,12 +1,9 @@
-import type { Coordinates, Pointer, Pointers } from '@/types';
 import BaseModule from '@/BaseModule';
 import { getLast } from '@/utils';
+import type { Coordinates, Pointer, Pointers } from '@/types';
 
 export default class MultitouchPanZoom extends BaseModule {
-	readonly #pinchZoomState = {
-		lastDistance: 0,
-		lastMidpoint: { x: 0, y: 0 },
-	};
+	readonly #pinchZoomState = { lastDistance: 0, lastMidpoint: { x: 0, y: 0 } };
 
 	#getPointerDistance() {
 		const pointer0Coords = getLast(this.getNthPointer(0).records);

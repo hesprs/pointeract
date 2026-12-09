@@ -1,18 +1,18 @@
 // oxlint-disable no-console
-import type { StdEvents } from '@';
 import {
 	Click,
 	Drag,
+	Lubricator,
+	lubricatorDragPreset as drag,
+	lubricatorPanPreset as pan,
+	lubricatorZoomPreset as zoom,
 	MultitouchPanZoom,
 	Pointeract,
 	PreventDefault,
-	Lubricator,
 	WheelPanZoom,
-	lubricatorPanPreset as pan,
-	lubricatorZoomPreset as zoom,
-	lubricatorDragPreset as drag,
 } from '@';
 import { Coordinates } from '@/types';
+import type { StdEvents } from '@';
 
 const square = document.getElementById('test-square') as HTMLElement;
 const squareRect = square.getBoundingClientRect();
@@ -24,10 +24,7 @@ const data = {
 };
 
 function C2C(coords: Coordinates) {
-	return {
-		x: coords.x - data.x,
-		y: coords.y - data.y,
-	};
+	return { x: coords.x - data.x, y: coords.y - data.y };
 }
 
 function panFn(e: StdEvents['pan']) {
@@ -43,18 +40,19 @@ function zoomFn(e: StdEvents['zoom']) {
 function trueClickFn(e: StdEvents['trueClick']) {
 	console.log(e.streak);
 	square.style.animation = 'none';
-	// Trigger a reflow to ensure the animation is reset
-	void square.offsetWidth;
+	// oxlint-disable-next-line no-unused-expressions : trigger a reflow to ensure the animation is reset
+	square.offsetWidth;
 	square.style.animation = 'amplify-and-shrink 0.4s';
 }
 
-new Pointeract(
-	{
-		element: document.body,
-		lubricator: { drag, pan, zoom },
-	},
-	[PreventDefault, MultitouchPanZoom, Drag, Click, WheelPanZoom, Lubricator],
-)
+new Pointeract({ element: document.body, lubricator: { drag, pan, zoom } }, [
+	PreventDefault,
+	MultitouchPanZoom,
+	Drag,
+	Click,
+	WheelPanZoom,
+	Lubricator,
+])
 	.start()
 	.on('drag', panFn)
 	.on('pan', panFn)

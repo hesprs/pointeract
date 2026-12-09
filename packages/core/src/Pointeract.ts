@@ -1,14 +1,13 @@
-import type BaseModule from '@/BaseModule';
-import type {
+import BaseModule, {
 	Augmentation,
 	Events,
-	Options,
+	HookKeys,
 	ModuleCtor,
-	ModuleInputCtor,
 	ModuleInput,
+	ModuleInputCtor,
+	Options,
 } from '@/BaseModule';
 import type { Coordinates, Pointer, Pointers } from '@/types';
-import { HookKeys } from '@/BaseModule';
 
 type Reloadable<T extends ModuleInputCtor> = Array<T[number]>;
 
@@ -87,10 +86,12 @@ export class Pointeract<T extends ModuleInputCtor = []> {
 			if (!value.modifiers || !(name in value.modifiers)) continue;
 			lastResult =
 				e === undefined
-					? (value.modifiers[name] as () => boolean)()
-					: (value.modifiers[name] as (detail?: Events<T>[N]) => boolean | Events<T>[N])(
-							e,
-						);
+					? (value.modifiers[name as never] as () => boolean)()
+					: (
+							value.modifiers[name as never] as (
+								detail?: Events<T>[N],
+							) => boolean | Events<T>[N]
+						)(e);
 			if (lastResult === false) return;
 		}
 		const event: Events<T>[N] = lastResult ? (e as Events<T>[N]) : lastResult;

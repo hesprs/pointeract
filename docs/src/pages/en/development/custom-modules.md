@@ -95,9 +95,7 @@ class BaseModule {
 - `onStop`: Triggered when the module is stopped or before disposal (`pointeract.stop([MyModule])`).
 - `dispose`: Triggered when the module and the Pointeract instance is disposed (`pointeract.dispose()`).
 
-::: tip
-Always remember to use arrow functions when defining these hooks, otherwise the `this` keyword will be undefined when trying the access the hook outside the module (which Pointeract does).
-:::
+::: tip Always remember to use arrow functions when defining these hooks, otherwise the `this` keyword will be undefined when trying the access the hook outside the module (which Pointeract does). :::
 
 > **Reference to**:
 >
@@ -136,9 +134,7 @@ class BaseModule {
 
 The example above monitors the zoom event and logs the number of times it has been dispatched. It keeps all events unchanged.
 
-::: info
-When multiple modifiers are used, the first modifier that does not return `true` will be the only one that is executed.
-:::
+::: info When multiple modifiers are used, the first modifier that does not return `true` will be the only one that is executed. :::
 
 ## Custom Events
 

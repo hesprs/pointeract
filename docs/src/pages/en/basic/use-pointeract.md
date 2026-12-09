@@ -62,9 +62,7 @@ Now, you can create a Pointeract instance by passing the options and modules in 
 const pointeract = new Pointeract(options, [Drag, PreventDefault]);
 ```
 
-::: info
-Powered by [SynthKernel](https://hesprs.github.io/researches/synthkernel), Pointeract uses TypeScript generics to smartly infer the types of options, events, and class methods available by scanning every module passed into the constructor.
-:::
+::: info Powered by [SynthKernel](https://hesprs.github.io/researches/synthkernel), Pointeract uses TypeScript generics to smartly infer the types of options, events, and class methods available by scanning every module passed into the constructor. :::
 
 ### Start and Stop
 
@@ -80,8 +78,7 @@ To stop Pointeract, call `stop()`:
 pointeract.stop();
 ```
 
-::: tip
-`stop()` also returns the class instance and does not destroy it. You can resume it later:
+::: tip `stop()` also returns the class instance and does not destroy it. You can resume it later:
 
 ```TypeScript
 pointeract.stop();
@@ -99,9 +96,7 @@ To completely dispose Pointeract, call `dispose()`:
 pointeract.dispose();
 ```
 
-::: tip
-You don't need to call `stop()` or unsubscribe all event listeners before disposal, `dispose()` handles everything for you.
-:::
+::: tip You don't need to call `stop()` or unsubscribe all event listeners before disposal, `dispose()` handles everything for you. :::
 
 ### Modules
 
@@ -115,8 +110,7 @@ You start/stop modules by passing in the **constructors** of modules, the method
 pointeract.stop([PreventDefault, Drag]); // multiple modules
 ```
 
-::: tip
-Note that the start/stop of modules are independent to the start/stop of the base class: when the base class is stopped, all modules will be paused; but when the base class is started, only modules not explicitly stopped will be resumed. E.g.:
+::: tip Note that the start/stop of modules are independent to the start/stop of the base class: when the base class is stopped, all modules will be paused; but when the base class is started, only modules not explicitly stopped will be resumed. E.g.:
 
 ```TypeScript
 // we have modules PreventDefault and Drag
@@ -128,9 +122,7 @@ pointeract.start([PreventDefault]); // PreventDefault will not be restarted unle
 
 :::
 
-::: warning
-You cannot load a module that is not passed into the Pointeract constructor after the construction.
-:::
+::: warning You cannot load a module that is not passed into the Pointeract constructor after the construction. :::
 
 ## Subscribe to Events
 

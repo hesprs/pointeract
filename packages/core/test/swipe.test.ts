@@ -1,6 +1,6 @@
+import setup from './test-utils';
 import { Swipe } from '@';
 import { expect, test, vi } from 'bun:test';
-import setup from './test-utils';
 
 test('swipe right', () => {
 	const { acc, dispose, Pointer } = setup([Swipe], { swipeMinVelocity: 0 });
