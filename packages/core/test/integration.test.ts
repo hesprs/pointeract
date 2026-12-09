@@ -1,6 +1,6 @@
+import setup from './test-utils';
 import { BaseModule, Click, Drag, MultitouchPanZoom, PreventDefault } from '@';
 import { expect, test } from 'bun:test';
-import setup from './test-utils';
 
 test('hot stop / start a module', () => {
 	const { acc, dispose, Pointer, pointeract } = setup([Click, PreventDefault], {
@@ -61,10 +61,7 @@ test('monkey test', () => {
 	p2.up();
 	p3.up();
 
-	const pos = {
-		x: acc.pan.x + acc.drag.x,
-		y: acc.pan.y + acc.drag.y,
-	};
+	const pos = { x: acc.pan.x + acc.drag.x, y: acc.pan.y + acc.drag.y };
 	expect(pos).toStrictEqual({ x: -100, y: -300 }); // Result: left 100, up 300
 	expect(acc.scale > 1.7 && acc.scale < 1.72).toBe(true);
 

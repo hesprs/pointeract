@@ -4,10 +4,7 @@ export type General = any;
 export type GeneralFunction = (...args: Array<General>) => General;
 export type GeneralDictionary = Record<Indexable, General>;
 
-export type Coordinates = {
-	x: number;
-	y: number;
-};
+export type Coordinates = { x: number; y: number };
 
 export type Pointers = Map<number, Pointer>;
 

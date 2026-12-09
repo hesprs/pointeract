@@ -14,9 +14,7 @@ This module monitors wheel events, resolves them and emits pan/zoom events. It s
 - **Pan Horizontally**: mouse wheel + `shift` key
 - **Pan Vertically**: mouse wheel
 
-::: info
-Most devices with touchpad interpret touchpad gestures as mouse wheel + key press. So professional control schema enables critical touchpad support.
-:::
+::: info Most devices with touchpad interpret touchpad gestures as mouse wheel + key press. So professional control schema enables critical touchpad support. :::
 
 ## Loading
 

@@ -1,13 +1,13 @@
 // oxlint-disable no-empty-function class-methods-use-this
-import type { ModuleInput as MI, Orchestratable } from 'synthkernel';
 import type {
+	BaseOptions,
+	Coordinates,
+	GeneralFunction,
 	Pointer,
 	Pointers,
 	StdEvents,
-	Coordinates,
-	GeneralFunction,
-	BaseOptions,
 } from '@/types';
+import type { ModuleInput as MI, Orchestratable } from 'synthkernel';
 
 export type HookKeys =
 	| 'onPointerDown'

@@ -1,6 +1,6 @@
+import setup from './test-utils';
 import { MultitouchPanZoom } from '@';
 import { expect, test } from 'bun:test';
-import setup from './test-utils';
 
 test('two touches 100px apart, zoom in and pan up', () => {
 	const { acc, dispose, Pointer } = setup([MultitouchPanZoom]);

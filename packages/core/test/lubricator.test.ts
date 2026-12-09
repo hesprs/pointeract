@@ -1,12 +1,12 @@
+import setup from './test-utils';
 import {
 	Drag,
-	WheelPanZoom,
 	Lubricator,
 	lubricatorDragPreset as drag,
 	lubricatorZoomPreset as zoom,
+	WheelPanZoom,
 } from '@';
 import { expect, test } from 'bun:test';
-import setup from './test-utils';
 
 test('drag/pan', () => {
 	const { acc, dispose, Pointer, nextFrame } = setup([Drag, Lubricator], {

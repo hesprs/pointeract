@@ -27,7 +27,7 @@ jobs:
         run: bun install
 
       - name: Build
-        run: bun run build -F "!docs"
+        run: bun compile -F "!docs"
 
       - name: Publish to npm
         run: bun .github/scripts/publish.ts

@@ -1,6 +1,6 @@
+import setup from './test-utils';
 import { WheelPanZoom } from '@';
 import { expect, test } from 'bun:test';
-import setup from './test-utils';
 
 test('normal wheel', () => {
 	const { acc, dispose, wheel } = setup([WheelPanZoom]);

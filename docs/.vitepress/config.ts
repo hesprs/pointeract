@@ -24,9 +24,7 @@ export default defineConfig<ThemeConfig>({
 		],
 	],
 	lastUpdated: true,
-	locales: {
-		root: { label: 'English', lang: 'en' },
-	},
+	locales: { root: { label: 'English', lang: 'en' } },
 	markdown: {
 		config(md) {
 			md.use(groupIconMdPlugin);
@@ -115,8 +113,6 @@ export default defineConfig<ThemeConfig>({
 	vite: {
 		plugins: [groupIconVitePlugin()],
 		publicDir: p('public'),
-		ssr: {
-			noExternal: ['vitepress-theme-trito'],
-		},
+		ssr: { noExternal: ['vitepress-theme-trito'] },
 	},
 });

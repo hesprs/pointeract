@@ -4,12 +4,8 @@ export default class PreventDefault extends BaseModule {
 	onWheel = preventDefaultFunction;
 	onStart = () => {
 		this.element.style.touchAction = 'none';
-		this.element.addEventListener('gesturestart', preventDefaultFunction, {
-			passive: false,
-		});
-		this.element.addEventListener('gesturechange', preventDefaultFunction, {
-			passive: false,
-		});
+		this.element.addEventListener('gesturestart', preventDefaultFunction, { passive: false });
+		this.element.addEventListener('gesturechange', preventDefaultFunction, { passive: false });
 	};
 	onStop = () => {
 		this.element.style.touchAction = '';

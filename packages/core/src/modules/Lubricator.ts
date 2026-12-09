@@ -8,21 +8,13 @@ export type PerEventOption = {
 
 type PerEventStates = {
 	sample: GeneralDictionary;
-	fields: Record<
-		string,
-		{
-			catch: number;
-			release: number;
-		}
-	>;
+	fields: Record<string, { catch: number; release: number }>;
 };
 
 export default class Lubricator extends BaseModule {
 	#states: Record<string, PerEventStates> = {};
 	#animationId: number | undefined;
-	declare options: {
-		lubricator?: Record<string, PerEventOption>;
-	};
+	declare options: { lubricator?: Record<string, PerEventOption> };
 
 	constructor(...args: BaseArgs) {
 		super(...args);
@@ -30,15 +22,9 @@ export default class Lubricator extends BaseModule {
 		if (!toLubricate) return;
 		Object.entries(toLubricate).forEach(([key, value]) => {
 			// Per event scope
-			const states: PerEventStates = {
-				fields: {},
-				sample: {},
-			};
+			const states: PerEventStates = { fields: {}, sample: {} };
 			Object.keys(value.fields).forEach((field) => {
-				states.fields[field] = {
-					catch: 1,
-					release: 1,
-				};
+				states.fields[field] = { catch: 1, release: 1 };
 			});
 			this.#states[key] = states;
 			this.modifiers[key] = makeLubricate(states, value);
@@ -141,14 +127,8 @@ const makeLubricate =
 export const lubricatorPanPreset = {
 	decayFactor: 0.25,
 	fields: {
-		deltaX: {
-			countType: 'sum',
-			diminishBoundary: 0.5,
-		},
-		deltaY: {
-			countType: 'sum',
-			diminishBoundary: 0.5,
-		},
+		deltaX: { countType: 'sum', diminishBoundary: 0.5 },
+		deltaY: { countType: 'sum', diminishBoundary: 0.5 },
 	},
 } satisfies PerEventOption;
 
@@ -156,10 +136,5 @@ export const lubricatorDragPreset = lubricatorPanPreset;
 
 export const lubricatorZoomPreset = {
 	decayFactor: 0.25,
-	fields: {
-		factor: {
-			countType: 'product',
-			diminishBoundary: 0.01,
-		},
-	},
+	fields: { factor: { countType: 'product', diminishBoundary: 0.01 } },
 } satisfies PerEventOption;

@@ -1,6 +1,6 @@
+import setup from './test-utils';
 import { Drag } from '@';
 import { expect, test } from 'bun:test';
-import setup from './test-utils';
 
 test('drag', () => {
 	const { acc, dispose, Pointer } = setup([Drag]);

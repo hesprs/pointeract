@@ -1,6 +1,6 @@
-import type { Coordinates, BaseOptions } from '@/types';
 import BaseModule, { BaseArgs } from '@/BaseModule';
 import { fillIn } from '@/utils';
+import type { BaseOptions, Coordinates } from '@/types';
 
 /*
 # normal schema

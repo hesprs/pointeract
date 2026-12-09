@@ -1,6 +1,6 @@
-import type { Pointer, Pointers } from '@/types';
 import BaseModule from '@/BaseModule';
 import { getLast } from '@/utils';
+import type { Pointer, Pointers } from '@/types';
 
 type ProcessedSwipe = {
 	direction: string;

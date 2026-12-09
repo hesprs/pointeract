@@ -14,38 +14,27 @@
 import {
 	Click,
 	Drag,
-	MultitouchPanZoom,
-	Pointeract,
-	PreventDefault,
-	WheelPanZoom,
-	PointeractInterface,
 	Lubricator,
 	lubricatorDragPreset as drag,
 	lubricatorPanPreset as pan,
 	lubricatorZoomPreset as zoom,
+	MultitouchPanZoom,
+	Pointeract,
+	PointeractInterface,
+	PreventDefault,
+	WheelPanZoom,
 } from 'pointeract';
-import { onMounted, reactive, useTemplateRef, onBeforeUnmount } from 'vue';
+import { onBeforeUnmount, onMounted, reactive, useTemplateRef } from 'vue';
 
-type Coordinates = {
-	x: number;
-	y: number;
-};
+type Coordinates = { x: number; y: number };
 
 function C2C(coords: Coordinates) {
-	return {
-		x: coords.x - data.x,
-		y: coords.y - data.y,
-	};
+	return { x: coords.x - data.x, y: coords.y - data.y };
 }
 
 const square = useTemplateRef('square');
 const container = useTemplateRef('container');
-const data = reactive({
-	scale: 1,
-	streak: 0,
-	x: 0,
-	y: 0,
-});
+const data = reactive({ scale: 1, streak: 0, x: 0, y: 0 });
 let streakTimeout: number | undefined;
 let pointeract: PointeractInterface<
 	[Click, Drag, MultitouchPanZoom, PreventDefault, WheelPanZoom, Lubricator]
@@ -57,13 +46,14 @@ onMounted(() => {
 	const bodyRect = container.value.getBoundingClientRect();
 	data.x = (bodyRect.width - squareRect.width) / 2;
 	data.y = (bodyRect.height - squareRect.height) / 2;
-	pointeract = new Pointeract(
-		{
-			element: container.value,
-			lubricator: { drag, pan, zoom },
-		},
-		[PreventDefault, WheelPanZoom, MultitouchPanZoom, Click, Drag, Lubricator],
-	)
+	pointeract = new Pointeract({ element: container.value, lubricator: { drag, pan, zoom } }, [
+		PreventDefault,
+		WheelPanZoom,
+		MultitouchPanZoom,
+		Click,
+		Drag,
+		Lubricator,
+	])
 		.on('pan', (e) => {
 			data.x += e.deltaX;
 			data.y += e.deltaY;
