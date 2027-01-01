@@ -171,4 +171,4 @@ This project welcomes anyone that has ideas to improve it.
 
 ## Copyright and License
 
-Copyright ©️ 2025-2026 Hesprs (Hēsperus) | [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0.html)
+Copyright ©️ 2025-2027 Hesprs (Hēsperus) | [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0.html)

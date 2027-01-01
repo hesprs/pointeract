@@ -1,4 +1,4 @@
-// Copyright 2025-2026 Hēsperus
+// Copyright 2025-2027 Hēsperus
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // You may not use this file except in compliance with the LGPLicense.

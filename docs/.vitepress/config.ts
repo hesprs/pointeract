@@ -40,7 +40,7 @@ export default defineConfig<ThemeConfig>({
 		aside: 'left',
 		editLink: 'https://github.com/hesprs/pointeract/edit/main/docs/src/pages/en/:path',
 		footer: {
-			copyright: 'Copyright © 2025-2026 Hēsperus',
+			copyright: 'Copyright © 2025-2027 Hēsperus',
 			message:
 				'Licensed under <a href="https://www.apache.org/licenses/LICENSE-2.0.html">Apache License 2.0</a>.',
 		},
